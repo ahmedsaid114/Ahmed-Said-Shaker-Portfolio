@@ -444,6 +444,7 @@ profilePhoto.addEventListener("load", () => {
   document.getElementById("avatarPlaceholder").hidden = true;
 });
 profilePhoto.addEventListener("error", () => { profilePhoto.hidden = true; });
+if (profilePhoto.complete && profilePhoto.naturalWidth > 0) { profilePhoto.hidden = false; document.getElementById("avatarPlaceholder").hidden = true; }
 document.getElementById("year").textContent = new Date().getFullYear();
 setLanguage("en");
 
